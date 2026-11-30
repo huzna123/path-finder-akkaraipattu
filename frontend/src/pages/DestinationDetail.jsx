@@ -5,7 +5,6 @@ import 'leaflet-routing-machine/dist/leaflet-routing-machine.css';
 import L from 'leaflet';
 import 'leaflet-routing-machine';
 
-// Leaflet Marker Icon Fix
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -13,11 +12,9 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-// Home Location Constants (Akkaraipattu Reference Location)
 const HOME_LAT = 7.231642506162314;
 const HOME_LNG = 81.84274672387369;
 
-// Component to draw routing line on map automatically
 function RoutingMachine({ destLat, destLng }) {
   const map = useMap();
   const routingControlRef = useRef(null);
@@ -62,8 +59,8 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
   const lng = parseFloat(selectedDestination.lng) || 81.8429;
   const title = selectedDestination?.title || selectedDestination?.name || 'Destination Details';
   const category = selectedDestination?.category || 'General';
-  const location = selectedDestination?.location || selectedDestination?.address || 'Akkaraipattu, Ampara District, Eastern Province';
-  const description = selectedDestination?.description || "Explore this wonderful location in Akkaraipattu, known for its unique atmosphere and local significance.";
+  const location = selectedDestination?.address || selectedDestination?.location || '';
+  const description = selectedDestination?.description || "Explore this wonderful location, known for its unique atmosphere and local significance.";
   const imageUrl = selectedDestination?.image || selectedDestination?.imageUrl || 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e';
   const openingHours = selectedDestination?.openingHours || '8:00 AM - 6:00 PM';
   const peakHours = selectedDestination?.peakHours || '4:00 PM - 6:00 PM';
@@ -74,7 +71,6 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
     ? selectedDestination.highlights 
     : ['Scenic Views', 'Local Attraction', 'Peaceful Atmosphere', 'Visitor Friendly'];
 
-  // Haversine Distance Calculation
   const calculateDistance = (lat1, lon1, lat2, lon2) => {
     const R = 6371;
     const dLat = (lat2 - lat1) * (Math.PI / 180);
@@ -92,7 +88,6 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
   return (
     <div style={{ width: '100%', paddingBottom: '60px', fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", backgroundColor: '#eef2f6', minHeight: '100vh', position: 'relative' }}>
       
-      {/* Top Breadcrumb Bar */}
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '20px 20px 10px 20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#64748b', marginBottom: '10px' }}>
           <span>Home</span> &gt; <span>Places</span> &gt; <span>{category}</span> &gt; <strong style={{ color: '#0f172a' }}>{title}</strong>
@@ -118,7 +113,6 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
         </button>
       </div>
 
-      {/* Hero Banner Section */}
       <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '0 20px' }}>
         <div style={{
           position: 'relative',
@@ -135,7 +129,6 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
           color: '#ffffff',
           boxShadow: '0 10px 30px rgba(15, 23, 42, 0.15)'
         }}>
-          {/* ✅ Category மட்டும் (Rating ⭐ முற்றிலும் நீக்கப்பட்டுள்ளது) */}
           <div style={{ display: 'flex', gap: '10px', marginBottom: '12px', flexWrap: 'wrap' }}>
             <span style={{ backgroundColor: '#0f4c5c', color: '#ffffff', padding: '6px 16px', borderRadius: '20px', fontSize: '12.5px', fontWeight: '700', letterSpacing: '0.4px', textTransform: 'uppercase' }}>
               📍 {category}
@@ -143,9 +136,11 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
           </div>
           
           <h1 style={{ fontSize: '38px', fontWeight: '800', margin: '0 0 8px 0', color: '#ffffff', letterSpacing: '-0.5px' }}>{title}</h1>
-          <p style={{ fontSize: '14.5px', opacity: 0.95, margin: '0 0 22px 0', color: '#f1f5f9' }}>{location}</p>
+          
+          {location && (
+            <p style={{ fontSize: '14.5px', opacity: 0.95, margin: '0 0 22px 0', color: '#f1f5f9' }}>{location}</p>
+          )}
 
-          {/* Action Buttons (Share Photos நீக்கப்பட்டு, சுத்தமான Buttons மட்டும்) */}
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
             <button 
               onClick={() => window.open(`https://www.google.com/maps/dir/?api=1&origin=${HOME_LAT},${HOME_LNG}&destination=${lat},${lng}`, '_blank')}
@@ -166,7 +161,6 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
         </div>
       </div>
 
-      {/* Distance & Travel Summary Bar */}
       <div style={{ maxWidth: '1280px', margin: '20px auto 0', padding: '0 20px' }}>
         <div style={{ backgroundColor: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '16px', padding: '16px 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '15px', boxShadow: '0 4px 15px rgba(15, 23, 42, 0.05)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -185,7 +179,6 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
         </div>
       </div>
 
-      {/* Main Content Grid */}
       <div style={{ maxWidth: '1280px', margin: '30px auto 0', padding: '0 20px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 420px', gap: '30px', alignItems: 'start' }} className="detail-grid">
           
@@ -268,8 +261,8 @@ export default function DestinationDetail({ selectedDestination, setSelectedDest
 
             <div style={{ backgroundColor: '#ffffff', borderRadius: '20px', padding: '20px', border: '1px solid #cbd5e1', boxShadow: '0 4px 16px rgba(15, 23, 42, 0.05)' }}>
               <h4 style={{ fontSize: '13px', fontWeight: '800', color: '#64748b', textTransform: 'uppercase', margin: '0 0 8px 0' }}>Destination Address</h4>
-              <p style={{ fontSize: '13px', color: '#0f172a', fontWeight: '700', margin: '0 0 4px 0' }}>{title}</p>
-              <p style={{ fontSize: '12px', color: '#64748b', margin: 0 }}>{location}</p>
+              <p style={{ fontSize: '13.5px', color: '#0f172a', fontWeight: '700', margin: '0 0 4px 0' }}>{title}</p>
+              <p style={{ fontSize: '12.5px', color: '#64748b', margin: 0 }}>{location || 'Address details not specified'}</p>
             </div>
           </div>
 

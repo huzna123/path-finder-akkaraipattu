@@ -7,6 +7,9 @@ export default function DestinationCard({ dest, onExplore }) {
   const defaultImage = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80';
   const imageUrl = dest.image || defaultImage;
 
+  // ✅ முகவரி டேட்டாபேஸில் இல்லையெனில் காலിയாக விடப்படும் (Akkaraipattu என்ற ஹார்ட்கோட் நீக்கப்பட்டுள்ளது)
+  const locationText = dest.address || dest.location || '';
+
   return (
     <div
       onClick={() => onExplore && onExplore(dest)}
@@ -125,25 +128,27 @@ export default function DestinationCard({ dest, onExplore }) {
         }}
       >
         <div>
-          {/* ✅ Location மட்டும் (Rating ⭐ முற்றிலும் நீக்கப்பட்டுள்ளது) */}
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '8px' }}>
-            <span
-              style={{
-                fontSize: '12px',
-                fontWeight: '600',
-                color: '#0f766e',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-              {dest.location || 'Akkaraipattu'}
-            </span>
-          </div>
+          {/* ✅ Location இருந்தால் மட்டும் காட்டும் */}
+          {locationText && (
+            <div style={{ display: 'flex', alignItems: 'center', marginBottom: '8px' }}>
+              <span
+                style={{
+                  fontSize: '12px',
+                  fontWeight: '600',
+                  color: '#0f766e',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                }}
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                {locationText}
+              </span>
+            </div>
+          )}
 
           {/* Place Title */}
           <h3

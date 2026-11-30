@@ -3,7 +3,7 @@ import { FaCompass, FaHome, FaMapMarkerAlt, FaCalendarAlt } from 'react-icons/fa
 
 export default function Navbar({ setCurrentView, setShowLoginModal, planCount }) {
   
-  // பொதுவான லிங்க் ஸ்டைல்
+  
   const linkStyle = {
     display: 'flex',
     alignItems: 'center',
@@ -46,8 +46,8 @@ export default function Navbar({ setCurrentView, setShowLoginModal, planCount })
           onClick={() => setCurrentView('home')} 
           style={linkStyle}
           onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = '#ecfdf5'; // லேசான பச்சை நிறம் (Light Green Background)
-            e.currentTarget.style.color = '#047857';         // அடர் பச்சை எழுத்து (Emerald Green Text)
+            e.currentTarget.style.backgroundColor = '#ecfdf5'; 
+            e.currentTarget.style.color = '#047857';         
             e.currentTarget.style.transform = 'translateY(-2px)';
           }}
           onMouseLeave={(e) => {

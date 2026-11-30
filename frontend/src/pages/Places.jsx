@@ -12,7 +12,7 @@ export default function Places({
   selectedCategory, 
   setSelectedCategory, 
   onExplore,
-  handleAddToPlan // 
+  handleAddToPlan
 }) {
   const [selectedPlace, setSelectedPlace] = useState(null);
 
@@ -32,16 +32,15 @@ export default function Places({
     );
   }
 
-  // விபரப் பக்கம் (Detail View) திறக்கும் போது சரியாக Plan-ல் சேர்க்கும் பகுதி
   if (selectedPlace) {
     return (
       <DestinationDetail 
         selectedDestination={selectedPlace} 
         setSelectedDestination={setSelectedPlace} 
         handleAddToPlan={(place) => {
-          setSelectedPlace(null); // Detail view-வை மூடுகிறது
+          setSelectedPlace(null);
           if (handleAddToPlan) {
-            handleAddToPlan(place); // App.jsx-ல் உள்ள Plan-ல் சேர்க்கிறது
+            handleAddToPlan(place);
           } else if (onExplore) {
             onExplore(place);
           }
@@ -53,9 +52,6 @@ export default function Places({
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', width: '100%' }}>
       
-      {/* =========================================
-          1. LUXURY TRAVEL HERO HEADER SECTION
-         ========================================= */}
       <div
         style={{
           position: 'relative',
@@ -73,7 +69,6 @@ export default function Places({
           textAlign: 'center',
         }}
       >
-        {/* Dark Luxury Gradient Overlay */}
         <div
           style={{
             position: 'absolute',
@@ -82,9 +77,7 @@ export default function Places({
           }}
         />
 
-        {/* Hero Content */}
         <div style={{ position: 'relative', zIndex: 2, maxWidth: '780px', width: '100%' }}>
-          {/* Small Location Pill Badge */}
           <div
             style={{
               display: 'inline-flex',
@@ -106,7 +99,6 @@ export default function Places({
             <span>Eastern Province, Sri Lanka</span>
           </div>
 
-          {/* Main Title */}
           <h1
             style={{
               fontSize: 'clamp(28px, 4vw, 42px)',
@@ -121,7 +113,6 @@ export default function Places({
             Explore Akkaraipattu Places
           </h1>
 
-          {/* Subtitle */}
           <p
             style={{
               fontSize: '16px',
@@ -135,7 +126,6 @@ export default function Places({
             Discover ancient heritage, scenic coastlines, authentic cuisines, and plan your perfect itinerary with ease.
           </p>
 
-          {/* Floating Modern Search Box (Airbnb Style) */}
           <div
             style={{
               maxWidth: '560px',
@@ -215,9 +205,6 @@ export default function Places({
         </div>
       </div>
 
-      {/* =========================================
-          2. MAIN CONTENT AREA (CARDS & FILTERS)
-         ========================================= */}
       <div
         style={{
           maxWidth: '1280px',
@@ -230,7 +217,6 @@ export default function Places({
           gap: '32px',
         }}
       >
-        {/* Floating Category Filter Bar */}
         <div
           style={{
             backgroundColor: '#ffffff',
@@ -245,7 +231,6 @@ export default function Places({
             gap: '16px',
           }}
         >
-          {/* Category Filter Pills */}
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {categories.map((cat) => {
               const isActive = selectedCategory === cat;
@@ -272,13 +257,11 @@ export default function Places({
             })}
           </div>
 
-          {/* Place Counter */}
           <span style={{ fontSize: '13px', color: '#64748b', fontWeight: '500' }}>
             Showing <strong style={{ color: '#0f172a' }}>{filteredDestinations.length}</strong> places
           </span>
         </div>
 
-        {/* All Destinations Grid Layout */}
         {filteredDestinations.length === 0 ? (
           <div
             style={{

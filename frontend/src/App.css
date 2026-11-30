@@ -1,6 +1,3 @@
-/* =========================================
-   Global Reset & Modern Theme Variables
-========================================= */
 :root {
   --text: #475569;
   --text-h: #0f172a;
@@ -22,19 +19,17 @@
   box-sizing: border-box;
 }
 
-/* பக்கவாட்டில் தள்ளப்படுவதைத் தடுக்கும் Core Reset */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* இடது-வலது அசைவு மற்றும் Trackpad Bounce-ஐ முழுமையாகத் தடுக்கும் */
 html {
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden !important;
-  overscroll-behavior-x: none; /* பக்கவாட்டில் திரையை ஆடவிடாது */
+  overscroll-behavior-x: none;
   margin: 0;
   padding: 0;
 }
@@ -66,15 +61,11 @@ body {
   position: relative;
 }
 
-/* படங்கள் மற்றும் ஐகான்கள் திரையை விட்டு வெளியேறுவதைத் தடுக்கும் */
 img, svg, video, iframe {
   max-width: 100%;
   height: auto;
 }
 
-/* =========================================
-   Modern Navbar Styles 
-========================================= */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -93,7 +84,6 @@ img, svg, video, iframe {
   box-sizing: border-box;
 }
 
-/* Navbar Links & Hover Effects */
 .navbar a, 
 .navbar .nav-link,
 .navbar button:not(.sign-in-btn) {
@@ -150,9 +140,6 @@ img, svg, video, iframe {
   }
 }
 
-/* =========================================
-   Page Container (Responsive Spacing)
-========================================= */
 .page-container {
   width: 100%;
   max-width: 1280px;
@@ -168,9 +155,6 @@ img, svg, video, iframe {
   }
 }
 
-/* =========================================
-   Responsive Grid for PlanMyDay (Prevents Overflow)
-========================================= */
 @media (max-width: 960px) {
   .plan-grid {
     grid-template-columns: 1fr !important;
@@ -178,9 +162,6 @@ img, svg, video, iframe {
   }
 }
 
-/* =========================================
-   Typography & Headings
-========================================= */
 h1, h2, h3, h4 {
   font-family: var(--heading);
   color: var(--text-h);
@@ -193,9 +174,6 @@ p {
   line-height: 1.6;
 }
 
-/* =========================================
-   Admin & General Forms Layout
-========================================= */
 .admin-login-container {
   display: flex;
   justify-content: center;

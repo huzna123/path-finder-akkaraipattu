@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 
-// Fix for default Leaflet marker icons in React
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -11,9 +10,8 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-
 const calculateDistance = (lat1, lon1, lat2, lon2) => {
-  const R = 6371; // Radius of the earth in km
+  const R = 6371; 
   const dLat = (lat2 - lat1) * (Math.PI / 180);
   const dLon = (lon2 - lon1) * (Math.PI / 180);
   const a =
@@ -24,6 +22,15 @@ const calculateDistance = (lat1, lon1, lat2, lon2) => {
   return R * c;
 };
 
+const getDefaultStayMinutes = (category) => {
+  const cat = (category || '').toLowerCase();
+  if (cat.includes('beach') || cat.includes('park')) return 90;       
+  if (cat.includes('restaurant') || cat.includes('food') || cat.includes('cafe')) return 60; 
+  if (cat.includes('shopping') || cat.includes('market')) return 60;  
+  if (cat.includes('heritage') || cat.includes('religious') || cat.includes('mosque') || cat.includes('temple')) return 45; 
+  return 45; 
+};
+
 export default function PlanMyDay({ 
   myVisitPlan = [], 
   setMyVisitPlan, 
@@ -32,11 +39,31 @@ export default function PlanMyDay({
   setCurrentView 
 }) {
   const [mapType, setMapType] = useState('street');
+  const [stayDurations, setStayDurations] = useState({});
+
+  useEffect(() => {
+    setStayDurations((prev) => {
+      const updated = { ...prev };
+      myVisitPlan.forEach((dest, idx) => {
+        const key = dest._id || dest.id || idx;
+        if (updated[key] === undefined) {
+          updated[key] = getDefaultStayMinutes(dest.category);
+        }
+      });
+      return updated;
+    });
+  }, [myVisitPlan]);
+
+  const handleDurationChange = (id, minutes) => {
+    setStayDurations((prev) => ({
+      ...prev,
+      [id]: Number(minutes),
+    }));
+  };
 
   const handleRemove = (id) => {
     setMyVisitPlan(myVisitPlan.filter(item => (item._id || item.id) !== id));
   };
-
   
   const handleOptimizeRoute = () => {
     if (myVisitPlan.length <= 1) {
@@ -52,7 +79,6 @@ export default function PlanMyDay({
     alert("⚡ Route optimized successfully for the shortest travel path!");
   };
 
-  // Download PDF Itinerary Logic
   const handleDownloadPDF = () => {
     if (myVisitPlan.length === 0) {
       alert("Your plan is empty! Add places before downloading the itinerary.");
@@ -61,7 +87,6 @@ export default function PlanMyDay({
     window.print();
   };
 
-  // Calculate Total Route Distance
   let totalDistance = 0;
   for (let i = 0; i < myVisitPlan.length - 1; i++) {
     const lat1 = parseFloat(myVisitPlan[i].lat);
@@ -73,7 +98,35 @@ export default function PlanMyDay({
     }
   }
 
-  // Default Map center (Akkaraipattu coordinates)
+  const calculateEndTime = () => {
+    const activeStart = startTime || '08:30';
+    if (myVisitPlan.length === 0) return '--:--';
+
+    const [hours, minutes] = activeStart.split(':').map(Number);
+    let totalMinutes = hours * 60 + minutes;
+
+    const travelMinutes = totalDistance * 2.5;
+
+    const totalStayMinutes = myVisitPlan.reduce((sum, dest, idx) => {
+      const key = dest._id || dest.id || idx;
+      const mins = stayDurations[key] !== undefined ? stayDurations[key] : getDefaultStayMinutes(dest.category);
+      return sum + mins;
+    }, 0);
+
+    totalMinutes += travelMinutes + totalStayMinutes;
+
+    let endHours = Math.floor(totalMinutes / 60) % 24;
+    let endMins = Math.round(totalMinutes % 60);
+
+    const ampm = endHours >= 12 ? 'PM' : 'AM';
+    endHours = endHours % 12;
+    endHours = endHours ? endHours : 12;
+
+    return `${String(endHours).padStart(2, '0')}:${String(endMins).padStart(2, '0')} ${ampm}`;
+  };
+
+  const estimatedEndTime = calculateEndTime();
+
   const defaultCenter = myVisitPlan.length > 0 && myVisitPlan[0].lat && myVisitPlan[0].lng
     ? [parseFloat(myVisitPlan[0].lat), parseFloat(myVisitPlan[0].lng)]
     : [7.2210, 81.8618];
@@ -87,9 +140,6 @@ export default function PlanMyDay({
   return (
     <div style={{ backgroundColor: '#f8fafc', minHeight: '100vh', width: '100%' }}>
       
-      {/* ========================================================
-          1. UNIFIED MATCHING HERO HEADER (Same as Places & Home)
-         ======================================================== */}
       <div
         style={{
           position: 'relative',
@@ -164,9 +214,6 @@ export default function PlanMyDay({
         </div>
       </div>
 
-      {/* ========================================================
-          2. MAIN PLANNER GRID (OVERLAPPING SLIGHTLY)
-         ======================================================== */}
       <div
         style={{
           maxWidth: '1280px',
@@ -188,7 +235,6 @@ export default function PlanMyDay({
           }}
           className="plan-grid"
         >
-          {/* Left Panel: Itinerary Controls */}
           <div
             style={{
               backgroundColor: '#ffffff',
@@ -217,7 +263,6 @@ export default function PlanMyDay({
                 </p>
               </div>
 
-              {/* Status Badge */}
               <span
                 style={{
                   backgroundColor: myVisitPlan.length >= 2 ? '#dcfce7' : myVisitPlan.length === 1 ? '#fef3c7' : '#f1f5f9',
@@ -237,38 +282,61 @@ export default function PlanMyDay({
               </span>
             </div>
 
-            {/* Quick Metrics Bar */}
             <div
               style={{
                 backgroundColor: '#f8fafc',
                 border: '1px solid #e2e8f0',
                 borderRadius: '14px',
-                padding: '14px 18px',
+                padding: '14px 16px',
                 marginBottom: '20px',
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: '12px'
+                gridTemplateColumns: 'repeat(3, 1fr)',
+                gap: '10px',
+                alignItems: 'center'
               }}
             >
               <div>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: '#0f766e', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '2px' }}>
+                <span style={{ fontSize: '10.5px', fontWeight: '700', color: '#0f766e', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
                   ⏱️ Start Time
                 </span>
-                <span style={{ fontSize: '15px', fontWeight: '800', color: '#0f172a' }}>
-                  {startTime || '08:30 AM'}
+                <input
+                  type="time"
+                  value={startTime || '08:30'}
+                  onChange={(e) => setStartTime && setStartTime(e.target.value)}
+                  style={{
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #cbd5e1',
+                    borderRadius: '8px',
+                    padding: '4px 6px',
+                    fontSize: '13px',
+                    fontWeight: '800',
+                    color: '#0f172a',
+                    outline: 'none',
+                    cursor: 'pointer',
+                    width: '100%'
+                  }}
+                />
+              </div>
+
+              <div>
+                <span style={{ fontSize: '10.5px', fontWeight: '700', color: '#0f766e', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
+                  🚗 Distance
+                </span>
+                <span style={{ fontSize: '14px', fontWeight: '800', color: '#0f172a', display: 'block', padding: '4px 0' }}>
+                  {totalDistance.toFixed(1)} km
                 </span>
               </div>
+
               <div>
-                <span style={{ fontSize: '11px', fontWeight: '700', color: '#0f766e', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '2px' }}>
-                  🚗 Total Distance
+                <span style={{ fontSize: '10.5px', fontWeight: '700', color: '#0f766e', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
+                  🏁 Est. End
                 </span>
-                <span style={{ fontSize: '15px', fontWeight: '800', color: '#0f172a' }}>
-                  {totalDistance.toFixed(2)} km
+                <span style={{ fontSize: '14px', fontWeight: '800', color: '#0f4c5c', display: 'block', padding: '4px 0' }}>
+                  {estimatedEndTime}
                 </span>
               </div>
             </div>
 
-            {/* Action Buttons Toolbar */}
             <div style={{ display: 'flex', gap: '8px', marginBottom: '25px', flexWrap: 'wrap' }}>
               <button
                 onClick={handleOptimizeRoute}
@@ -329,7 +397,6 @@ export default function PlanMyDay({
               </button>
             </div>
 
-            {/* Empty State / Stops List */}
             {!hasPlaces ? (
               <div
                 style={{
@@ -375,85 +442,119 @@ export default function PlanMyDay({
                   paddingRight: '6px'
                 }}
               >
-                {myVisitPlan.map((dest, index) => (
-                  <div
-                    key={dest._id || dest.id || index}
-                    style={{
-                      border: '1px solid #e2e8f0',
-                      borderRadius: '14px',
-                      padding: '16px',
-                      backgroundColor: '#ffffff',
-                      boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span
+                {myVisitPlan.map((dest, index) => {
+                  const itemKey = dest._id || dest.id || index;
+                  const currentStay = stayDurations[itemKey] !== undefined 
+                    ? stayDurations[itemKey] 
+                    : getDefaultStayMinutes(dest.category);
+
+                  return (
+                    <div
+                      key={itemKey}
+                      style={{
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '14px',
+                        padding: '16px',
+                        backgroundColor: '#ffffff',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <span
+                            style={{
+                              width: '24px',
+                              height: '24px',
+                              borderRadius: '50%',
+                              backgroundColor: '#0f4c5c',
+                              color: '#ffffff',
+                              fontSize: '12px',
+                              fontWeight: '800',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                            }}
+                          >
+                            {index + 1}
+                          </span>
+                          <h4 style={{ fontSize: '15px', fontWeight: '800', color: '#0f172a', margin: 0 }}>
+                            {dest.title}
+                          </h4>
+                        </div>
+
+                        <button
+                          onClick={() => handleRemove(dest._id || dest.id)}
                           style={{
+                            background: '#fee2e2',
+                            border: 'none',
+                            color: '#ef4444',
                             width: '24px',
                             height: '24px',
-                            borderRadius: '50%',
-                            backgroundColor: '#0f4c5c',
-                            color: '#ffffff',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
                             fontSize: '12px',
-                            fontWeight: '800',
+                            fontWeight: 'bold',
                             display: 'flex',
                             alignItems: 'center',
-                            justifyContent: 'center',
+                            justifyContent: 'center'
                           }}
+                          title="Remove Stop"
                         >
-                          {index + 1}
-                        </span>
-                        <h4 style={{ fontSize: '15px', fontWeight: '800', color: '#0f172a', margin: 0 }}>
-                          {dest.title}
-                        </h4>
+                          ✕
+                        </button>
                       </div>
 
-                      <button
-                        onClick={() => handleRemove(dest._id || dest.id)}
-                        style={{
-                          background: '#fee2e2',
-                          border: 'none',
-                          color: '#ef4444',
-                          width: '24px',
-                          height: '24px',
-                          borderRadius: '6px',
-                          cursor: 'pointer',
-                          fontSize: '12px',
-                          fontWeight: 'bold',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center'
-                        }}
-                        title="Remove Stop"
-                      >
-                        ✕
-                      </button>
-                    </div>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '8px', paddingLeft: '32px' }}>
+                        <span style={{ fontSize: '12px', color: '#0f766e', fontWeight: '600' }}>
+                          📍 {dest.category || 'Sightseeing'}
+                        </span>
 
-                    <div style={{ fontSize: '12px', color: '#0f766e', fontWeight: '600', marginBottom: '8px', paddingLeft: '32px' }}>
-                      ⏱️ {dest.bestTimeToVisit || '1.5 hrs stay'} • {dest.category || 'Sightseeing'}
-                    </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <span style={{ fontSize: '11.5px', color: '#64748b', fontWeight: '600' }}>⏱️ Stay:</span>
+                          <select
+                            value={currentStay}
+                            onChange={(e) => handleDurationChange(itemKey, e.target.value)}
+                            style={{
+                              fontSize: '12px',
+                              fontWeight: '700',
+                              color: '#0f4c5c',
+                              backgroundColor: '#f1f5f9',
+                              border: '1px solid #cbd5e1',
+                              borderRadius: '6px',
+                              padding: '2px 6px',
+                              cursor: 'pointer',
+                              outline: 'none'
+                            }}
+                          >
+                            <option value={30}>30 mins</option>
+                            <option value={45}>45 mins</option>
+                            <option value={60}>1 hr</option>
+                            <option value={90}>1.5 hrs</option>
+                            <option value={120}>2 hrs</option>
+                            <option value={180}>3 hrs</option>
+                          </select>
+                        </div>
+                      </div>
 
-                    <p style={{ fontSize: '12.5px', color: '#64748b', margin: '0 0 10px 0', paddingLeft: '32px', lineHeight: '1.4' }}>
-                      {dest.description ? dest.description.substring(0, 90) + '...' : 'Scenic spot in Akkaraipattu.'}
-                    </p>
+                      <p style={{ fontSize: '12.5px', color: '#64748b', margin: '0 0 10px 0', paddingLeft: '32px', lineHeight: '1.4' }}>
+                        {dest.description ? dest.description.substring(0, 90) + '...' : 'Scenic spot.'}
+                      </p>
 
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingLeft: '32px' }}>
-                      <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '500' }}>
-                        📍 Lat: {parseFloat(dest.lat).toFixed(3)}, Lng: {parseFloat(dest.lng).toFixed(3)}
-                      </span>
-                      <span style={{ fontSize: '11.5px', color: '#0f766e', fontWeight: '700' }}>
-                        Stop #{index + 1}
-                      </span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingLeft: '32px' }}>
+                        <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: '500' }}>
+                          Lat: {parseFloat(dest.lat).toFixed(3)}, Lng: {parseFloat(dest.lng).toFixed(3)}
+                        </span>
+                        <span style={{ fontSize: '11.5px', color: '#0f766e', fontWeight: '700' }}>
+                          Stop #{index + 1}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
 
-          {/* Right Panel: Interactive Map */}
           <div
             style={{
               backgroundColor: '#e2e8f0',
@@ -465,7 +566,6 @@ export default function PlanMyDay({
               boxShadow: '0 10px 30px -5px rgba(0, 0, 0, 0.08)'
             }}
           >
-            {/* Active Route Floating Card at Bottom-Left */}
             <div
               style={{
                 position: 'absolute',
@@ -505,7 +605,6 @@ export default function PlanMyDay({
               </span>
             </div>
 
-            {/* Street / Satellite Toggle on Top-Right */}
             <div
               style={{
                 position: 'absolute',
@@ -555,7 +654,6 @@ export default function PlanMyDay({
               </button>
             </div>
 
-            {/* Leaflet Map Component */}
             <MapContainer
               center={defaultCenter}
               zoom={12}

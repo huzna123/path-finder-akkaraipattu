@@ -13,7 +13,6 @@ import {
 export default function Home({ setCurrentView }) {
   const [hoveredCard, setHoveredCard] = useState(null);
 
-  // நீங்கள் கொடுத்த அதே புதிய படங்களுடன் கூடிய Featured Places
   const featuredPlaces = [
     {
       id: 'f1',
@@ -42,12 +41,8 @@ export default function Home({ setCurrentView }) {
   ];
 
   return (
-    /* ✅ 1. SAMPLE REPORT-ல் உள்ள அதே ELEGANT SLATE GREY BACKGROUND (#eef2f6) */
     <div style={{ backgroundColor: '#eef2f6', minHeight: '100vh', width: '100%', boxSizing: 'border-box', overflowX: 'hidden' }}>
       
-      {/* ========================================================
-          1. LUXURY TRAVEL HERO BANNER
-         ======================================================== */}
       <div
         style={{
           position: 'relative',
@@ -65,7 +60,6 @@ export default function Home({ setCurrentView }) {
           textAlign: 'center',
         }}
       >
-        {/* Dark Luxury Gradient Overlay */}
         <div
           style={{
             position: 'absolute',
@@ -75,7 +69,6 @@ export default function Home({ setCurrentView }) {
         />
 
         <div style={{ position: 'relative', zIndex: 2, maxWidth: '820px', width: '100%' }}>
-          {/* Top Pill Badge */}
           <div
             style={{
               display: 'inline-flex',
@@ -98,7 +91,6 @@ export default function Home({ setCurrentView }) {
             <span>Your Local Eastern Travel Companion</span>
           </div>
 
-          {/* Heading */}
           <h1
             style={{
               fontSize: 'clamp(32px, 5vw, 52px)',
@@ -113,7 +105,6 @@ export default function Home({ setCurrentView }) {
             Welcome to Path Finder Akkaraipattu
           </h1>
 
-          {/* Subtitle */}
           <p
             style={{
               fontSize: '18px',
@@ -126,7 +117,6 @@ export default function Home({ setCurrentView }) {
             Discover ancient heritage, pristine coastlines, authentic cuisines, and plan personalized day routes effortlessly.
           </p>
 
-          {/* Action Buttons */}
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
             <button
               onClick={() => setCurrentView('places')}
@@ -191,9 +181,6 @@ export default function Home({ setCurrentView }) {
         </div>
       </div>
 
-      {/* ========================================================
-          2. QUICK TRUST STATS BAR (High Contrast White Card)
-         ======================================================== */}
       <div style={{ maxWidth: '1080px', margin: '-45px auto 60px', padding: '0 20px', position: 'relative', zIndex: 3 }}>
         <div
           style={{
@@ -223,9 +210,6 @@ export default function Home({ setCurrentView }) {
         </div>
       </div>
 
-      {/* ========================================================
-          3. FEATURED / TOP SPOTS PREVIEW (High Contrast Cards)
-         ======================================================== */}
       <div style={{ maxWidth: '1200px', margin: '0 auto 80px', padding: '0 24px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
           <div>
@@ -251,7 +235,6 @@ export default function Home({ setCurrentView }) {
           </button>
         </div>
 
-        {/* 3 Featured Cards Grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '26px' }}>
           {featuredPlaces.map((spot, idx) => (
             <div
@@ -317,9 +300,6 @@ export default function Home({ setCurrentView }) {
         </div>
       </div>
 
-      {/* ========================================================
-          4. WHY EXPLORE WITH US? (High Contrast Feature Boxes)
-         ======================================================== */}
       <div style={{ maxWidth: '1200px', margin: '0 auto 90px', padding: '0 24px' }}>
         <div style={{ textAlign: 'center', marginBottom: '45px' }}>
           <span style={{ fontSize: '12px', fontWeight: '700', color: '#0f766e', textTransform: 'uppercase', letterSpacing: '1px' }}>Our Mission</span>
@@ -331,7 +311,6 @@ export default function Home({ setCurrentView }) {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '30px' }}>
           
-          {/* Feature 1 */}
           <div
             style={{
               backgroundColor: '#ffffff',
@@ -366,7 +345,6 @@ export default function Home({ setCurrentView }) {
             </p>
           </div>
 
-          {/* Feature 2 */}
           <div
             style={{
               backgroundColor: '#ffffff',
@@ -401,7 +379,6 @@ export default function Home({ setCurrentView }) {
             </p>
           </div>
 
-          {/* Feature 3 */}
           <div
             style={{
               backgroundColor: '#ffffff',
@@ -439,9 +416,6 @@ export default function Home({ setCurrentView }) {
         </div>
       </div>
 
-      {/* ========================================================
-          5. CALL TO ACTION BANNER (BEFORE FOOTER)
-         ======================================================== */}
       <div style={{ maxWidth: '1200px', margin: '0 auto 80px', padding: '0 24px' }}>
         <div
           style={{

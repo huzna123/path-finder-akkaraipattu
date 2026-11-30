@@ -38,7 +38,6 @@ export default function AdminLogin({
           position: 'relative',
         }}
       >
-        {/* ✅ Path Finder அசல் Vector Compass Logo */}
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
           <svg width="54" height="54" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="11" fill="#0f4c5c" />
@@ -46,7 +45,6 @@ export default function AdminLogin({
           </svg>
         </div>
 
-        {/* Small Pill Tag */}
         <span
           style={{
             display: 'inline-block',
@@ -64,7 +62,6 @@ export default function AdminLogin({
           Path Finder Portal
         </span>
 
-        {/* Header Title */}
         <h2 style={{ fontSize: '24px', fontWeight: '800', color: '#0f172a', margin: '0 0 6px' }}>
           Admin Portal Login
         </h2>
@@ -72,16 +69,14 @@ export default function AdminLogin({
           Enter your authorized credentials to manage destinations and itineraries.
         </p>
 
-        {/* Form Inputs */}
         <form onSubmit={handleAdminLogin} style={{ display: 'flex', flexDirection: 'column', gap: '18px', textAlign: 'left' }}>
           
-          {/* Username Input */}
           <div>
             <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '700', color: '#334155', marginBottom: '6px' }}>
               Username
             </label>
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <span style={{ position: 'absolute', left: '14px', color: '#94a3b8', display: 'flex', alignItems: 'center' }}>
+              <span style={{ position: 'absolute', left: '14px', color: '#94a3b8', display: 'flex', alignItems: 'center', zIndex: 2 }}>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
@@ -90,6 +85,7 @@ export default function AdminLogin({
               <input
                 type="text"
                 required
+                name="secure_admin_user_field"
                 autoComplete="off"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -118,13 +114,12 @@ export default function AdminLogin({
             </div>
           </div>
 
-          {/* Password Input */}
           <div>
             <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '700', color: '#334155', marginBottom: '6px' }}>
               Password
             </label>
             <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
-              <span style={{ position: 'absolute', left: '14px', color: '#94a3b8', display: 'flex', alignItems: 'center' }}>
+              <span style={{ position: 'absolute', left: '14px', color: '#94a3b8', display: 'flex', alignItems: 'center', zIndex: 2 }}>
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -133,6 +128,7 @@ export default function AdminLogin({
               <input
                 type="password"
                 required
+                name="secure_admin_pass_field"
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -161,7 +157,6 @@ export default function AdminLogin({
             </div>
           </div>
 
-          {/* Login Submit Button */}
           <button
             type="submit"
             onMouseEnter={() => setIsHovered(true)}
@@ -190,7 +185,6 @@ export default function AdminLogin({
           </button>
         </form>
 
-        {/* Back to Website Button */}
         <button
           onClick={() => setShowLoginModal(false)}
           style={{

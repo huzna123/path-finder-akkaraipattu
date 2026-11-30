@@ -4,21 +4,20 @@ const cors = require('cors');
 
 const app = express();
 
-// CORS மற்றும் JSON மிடில்வேர்களை அமைத்தல்
+
 app.use(cors());
 app.use(express.json());
 
-// 1. MongoDB Atlas Connection String
+
 const MONGO_URI = 'mongodb+srv://fathihuz45_db_user:Huzna1234@cluster0.wdojzsz.mongodb.net/traveldb?retryWrites=true&w=majority';
 
-// 2. Local MongoDB Connection String (இன்டர்நெட் பிரச்சனை இருந்தால் இதை பயன்படுத்தலாம்)
-// const MONGO_URI = 'mongodb://127.0.0.1:27017/traveldb';
+
 
 mongoose.connect(MONGO_URI)
   .then(() => console.log('MongoDB Connected Successfully! 🚀'))
   .catch(err => console.log('DB Connection Error: ', err));
 
-// Destination Schema & Model
+
 const destinationSchema = new mongoose.Schema({
   title: String,
   category: String,
@@ -37,7 +36,7 @@ const destinationSchema = new mongoose.Schema({
 
 const Destination = mongoose.model('Destination', destinationSchema);
 
-// 1. GET: Fetch all destinations
+
 app.get('/api/destinations', async (req, res) => {
   try {
     const destinations = await Destination.find();
@@ -48,7 +47,7 @@ app.get('/api/destinations', async (req, res) => {
   }
 });
 
-// 2. GET: Fetch single destination by ID
+
 app.get('/api/destinations/:id', async (req, res) => {
   try {
     const destination = await Destination.findById(req.params.id);

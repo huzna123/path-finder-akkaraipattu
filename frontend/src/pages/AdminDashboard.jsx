@@ -16,13 +16,11 @@ export default function AdminDashboard({
 }) {
   const [tableSearch, setTableSearch] = useState('');
 
-  // Table Search Filter
   const filteredDestinations = destinations.filter(dest => 
     dest.title?.toLowerCase().includes(tableSearch.toLowerCase()) ||
     dest.category?.toLowerCase().includes(tableSearch.toLowerCase())
   );
 
-  // Category Badge Colors
   const getCategoryBadge = (cat = '') => {
     switch (cat.toLowerCase()) {
       case 'dining': return { bg: '#ffe4e6', color: '#e11d48', border: '#fecdd3' };
@@ -35,12 +33,8 @@ export default function AdminDashboard({
   };
 
   return (
-    /* ✅ SAMPLE-ல் உள்ள அதே ELEGANT SLATE GREY பின்னணி (#eef2f6) */
     <div style={{ width: '100%', minHeight: '100vh', backgroundColor: '#eef2f6', boxSizing: 'border-box' }}>
       
-      {/* =========================================
-          1. TOP ADMIN NAVIGATION BAR
-         ========================================= */}
       <nav
         style={{
           display: 'flex',
@@ -57,7 +51,6 @@ export default function AdminDashboard({
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           
-          {/* ✅ Path Finder அசல் Vector Compass Logo */}
           <div style={{ display: 'flex', alignItems: 'center' }}>
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="11" fill="#0f4c5c" />
@@ -118,12 +111,8 @@ export default function AdminDashboard({
         </div>
       </nav>
 
-      {/* =========================================
-          2. MAIN DASHBOARD CONTENT
-         ========================================= */}
       <div style={{ maxWidth: '1200px', margin: '35px auto 80px', padding: '0 24px', boxSizing: 'border-box' }}>
         
-        {/* ✅ KPI CARDS: GREY பின்னணியில் தெளிவாக தெரியக்கூடிய SHADOW & BORDER */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '30px' }}>
           
           <div style={{ backgroundColor: '#ffffff', padding: '22px 26px', borderRadius: '16px', border: '1px solid #cbd5e1', boxShadow: '0 4px 14px rgba(15, 23, 42, 0.06)', userSelect: 'none', cursor: 'default' }}>
@@ -148,7 +137,6 @@ export default function AdminDashboard({
 
         </div>
 
-        {/* Tab Navigation Pill Buttons */}
         <div style={{ display: 'flex', gap: '12px', marginBottom: '28px' }}>
           <button
             onClick={() => {
@@ -207,9 +195,6 @@ export default function AdminDashboard({
           </button>
         </div>
 
-        {/* ========================================================
-            TAB 1: ADD / EDIT FORM (High Contrast White Card)
-           ======================================================== */}
         {adminTab === 'dashboard' ? (
           <div
             style={{
@@ -258,7 +243,6 @@ export default function AdminDashboard({
 
             <form onSubmit={handleSaveDestination} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '22px' }}>
               
-              {/* Title */}
               <div style={{ gridColumn: 'span 2' }}>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '7px' }}>
                   Destination Title <span style={{ color: '#ef4444' }}>*</span>
@@ -272,7 +256,6 @@ export default function AdminDashboard({
                 />
               </div>
 
-              {/* Category */}
               <div>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '7px' }}>
                   Category <span style={{ color: '#ef4444' }}>*</span>
@@ -288,7 +271,6 @@ export default function AdminDashboard({
                 </select>
               </div>
 
-              {/* Image URL & Interactive Preview */}
               <div>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '7px' }}>
                   Image URL
@@ -308,7 +290,6 @@ export default function AdminDashboard({
                 </div>
               </div>
 
-              {/* Lat & Lng */}
               <div>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '7px' }}>
                   Latitude (Lat) <span style={{ color: '#ef4444' }}>*</span>
@@ -337,7 +318,6 @@ export default function AdminDashboard({
                 />
               </div>
 
-              {/* Description */}
               <div style={{ gridColumn: 'span 2' }}>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: '700', color: '#334155', marginBottom: '7px' }}>
                   Description <span style={{ color: '#ef4444' }}>*</span>
@@ -351,7 +331,6 @@ export default function AdminDashboard({
                 />
               </div>
 
-              {/* Secondary Details */}
               <div>
                 <label style={{ display: 'block', fontSize: '12.5px', fontWeight: '700', color: '#334155', marginBottom: '7px' }}>Opening Hours</label>
                 <input type="text" value={formData.openingHours} onChange={e => setFormData({ ...formData, openingHours: e.target.value })} style={{ width: '100%', padding: '11px 14px', borderRadius: '10px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '13.5px', boxSizing: 'border-box' }} />
@@ -382,7 +361,6 @@ export default function AdminDashboard({
                 <input type="text" value={formData.dressCode} onChange={e => setFormData({ ...formData, dressCode: e.target.value })} style={{ width: '100%', padding: '11px 14px', borderRadius: '10px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '13.5px', boxSizing: 'border-box' }} />
               </div>
 
-              {/* Submit Button */}
               <div style={{ gridColumn: 'span 2', marginTop: '14px' }}>
                 <button
                   type="submit"
@@ -409,9 +387,6 @@ export default function AdminDashboard({
           </div>
         ) : (
           
-          /* ========================================================
-              TAB 2: DATA TABLE (Clearly Defined White Card on Grey)
-             ======================================================== */
           <div
             style={{
               backgroundColor: '#ffffff',
@@ -513,7 +488,7 @@ export default function AdminDashboard({
                             <span
                               style={{
                                 backgroundColor: badge.bg,
-                                color: badge.text,
+                                color: badge.color,
                                 border: `1px solid ${badge.border}`,
                                 padding: '4px 12px',
                                 borderRadius: '20px',

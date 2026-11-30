@@ -122,7 +122,6 @@ export default function App() {
     }
   };
 
-  // ✅ சரியாக இடங்களைச் சேர்க்கும் Logic
   const handleAddToPlan = (dest) => {
     const destId = dest._id || dest.id;
     const exists = myVisitPlan.some(item => (item._id || item.id) === destId);
@@ -179,7 +178,6 @@ export default function App() {
     <div style={appStyle}>
       <Navbar setCurrentView={setCurrentView} setShowLoginModal={setShowLoginModal} planCount={myVisitPlan.length} />
       
-      {/* Destination Detail திறந்திருந்தால் காட்டப்படும் */}
       {selectedDestination ? (
         <DestinationDetail 
           selectedDestination={selectedDestination} 
